@@ -1,0 +1,9 @@
+{
+    "webqa_rerank": {
+        "root": "RagVL/finetune/tasks",
+        "annotation": "RagVL/finetune/tasks/Flickr30k_one_train_rerank_clip_negatives_internvl.jsonl",
+        "data_augment": false,
+        "repeat_time": 1,
+        "length": 58000
+    }
+}

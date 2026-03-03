@@ -1,0 +1,372 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "MMQA Retrieval R@1",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils/indexing_faiss.py",
+            "args": ["--datasets", "MMQA", "--clip_type", "clip", "--topk", "1"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MMQA Retrieval R@5",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils/indexing_faiss.py",
+            "args": ["--datasets", "MMQA", "--clip_type", "clip", "--topk", "5"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MMQA Retrieval R@10",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils/indexing_faiss.py",
+            "args": ["--datasets", "MMQA", "--clip_type", "clip", "--topk", "10"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "WebQA Retrieval R@2",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils/indexing_faiss.py",
+            "args": ["--datasets", "WebQA", "--clip_type", "clip", "--topk", "2"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "WebQA Retrieval R@5",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils/indexing_faiss.py",
+            "args": ["--datasets", "WebQA", "--clip_type", "clip", "--topk", "5"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "WebQA Retrieval R@10",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils/indexing_faiss.py",
+            "args": ["--datasets", "WebQA", "--clip_type", "clip", "--topk", "10"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "WebQA Oracle (internvl2-2b base)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/webqa_oracle.py",
+            "args": ["--series", "internvl2-2b", "--generator_model", "base", "--datasets", "test"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "WebQA Pipeline (internvl2-2b, no reranker)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/webqa_pipeline.py",
+            "args": [
+                "--series", "internvl2-2b",
+                "--rerank_off",
+                "--generator_model", "base",
+                "--clip_topk", "2",
+                "--filter", "0",
+                "--datasets", "test"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MMQA Oracle (internvl2-2b base)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmqa_oracle.py",
+            "args": ["--series", "internvl2-2b", "--generator_model", "base", "--datasets", "test"],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MMQA Pipeline (internvl2-2b, no reranker)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmqa_pipeline.py",
+            "args": [
+                "--series", "internvl2-2b",
+                "--rerank_off",
+                "--generator_model", "base",
+                "--clip_topk", "1",
+                "--filter", "0",
+                "--datasets", "test"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MMQA Pipeline (full RagVL)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmqa_pipeline.py",
+            "args": [
+                "--series", "internvl2-2b",
+                "--reranker_model", "caption_lora",
+                "--generator_model", "noise_injected_lora",
+                "--clip_topk", "20",
+                "--filter", "0",
+                "--datasets", "test"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MMQA Oracle (qwen3vl-8b base)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmqa_oracle.py",
+            "args": ["--series", "qwen3vl-8b", "--generator_model", "base", "--datasets", "test", "--llm_eval"],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MMQA Pipeline (qwen3vl-8b, no reranker)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmqa_pipeline.py",
+            "args": [
+                "--series", "qwen3vl-8b",
+                "--rerank_off",
+                "--generator_model", "base",
+                "--clip_topk", "1",
+                "--filter", "0",
+                "--datasets", "test",
+                "--llm_eval"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "WebQA Oracle (qwen3vl-8b base)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/webqa_oracle.py",
+            "args": ["--series", "qwen3vl-8b", "--generator_model", "base", "--datasets", "test", "--llm_eval"],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "WebQA Pipeline (qwen3vl-8b, no reranker)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/webqa_pipeline.py",
+            "args": [
+                "--series", "qwen3vl-8b",
+                "--rerank_off",
+                "--generator_model", "base",
+                "--clip_topk", "2",
+                "--filter", "0",
+                "--datasets", "test",
+                "--llm_eval"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Visualize (internvl2-2b mmqa oracle)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "${workspaceFolder}/logs/mmqa/internvl2-2b_oracle_base_test.json",
+                "--port", "7864"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Visualize (internvl2-2b mmqa vanilla rag)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "${workspaceFolder}/logs/mmqa/internvl2-2b_rerank_off_mmqa_answer_set_caption_lora_base_0_clip_top1_test.json",
+                "--port", "7865"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Visualize (internvl2-2b webqa oracle)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "${workspaceFolder}/logs/webqa/internvl2-2b_oracle_base_test.json",
+                "--dataset_json", "${workspaceFolder}/datasets/WebQA_test_image.json",
+                "--port", "7862"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Visualize (internvl2-2b webqa vanilla rag)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "${workspaceFolder}/logs/webqa/internvl2-2b_rerank_off_webqa_answer_set_caption_lora_base_0_clip_top2_test.json",
+                "--dataset_json", "${workspaceFolder}/datasets/WebQA_test_image.json",
+                "--port", "7863"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/viscot/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        }
+        ,
+        {
+            "name": "Visualize (qwen3vl-8b mmqa oracle)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "/data/chaoyiz/workspace/code/RagVL/logs/mmqa/qwen3vl-8b_oracle_base_test.json",
+                "--port", "7860"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Visualize (qwen3vl-8b mmqa vanilla rag)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "/data/chaoyiz/workspace/code/RagVL/logs/mmqa/qwen3vl-8b_rerank_off_mmqa_answer_set_caption_lora_base_0_clip_top1_test.json",
+                "--port", "7861"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        
+        
+        {
+            "name": "Visualize (qwen3vl-8b webqa oracle)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "${workspaceFolder}/logs/webqa/qwen3vl-8b_oracle_base_test.json",
+                "--dataset_json", "${workspaceFolder}/datasets/WebQA_test_image.json",
+                "--port", "7866"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Visualize (qwen3vl-8b webqa vanilla rag)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/visualize_results.py",
+            "args": [
+                "--log", "${workspaceFolder}/logs/webqa/qwen3vl-8b_rerank_off_webqa_answer_set_caption_lora_base_0_clip_top2_test.json",
+                "--dataset_json", "${workspaceFolder}/datasets/WebQA_test_image.json",
+                "--port", "7867"
+            ],
+            "python": "/home/chaoyiz/miniconda3/envs/qwen3vl/bin/python",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/utils:${workspaceFolder}/internvl_chat:${env:PYTHONPATH}"
+            },
+            "console": "integratedTerminal"
+        }
+    ]
+}
